@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Volunteer Event Manager</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">Volunteer Event Manager</div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#" id="navEvents" style="display:none;">Events</a></li>
+            <li><a href="#" id="navNotifications" style="display:none;">Notifications</a></li>
+            <li><a href="#" id="navLogout" style="display:none;">Logout</a></li>
+        </ul>
+    </nav>
+    <main>
+        <section id="auth-section">
+            <div id="auth-landing">
+                <h2>Welcome to Volunteer Event Manager</h2>
+                <button id="showLogin">Login</button>
+                <button id="showSignup">Sign Up</button>
+            </div>
+            <form id="loginForm" style="display:none;" aria-label="Login Form">
+                <h3>Login</h3>
+                <select id="loginRole" required>
+                    <option value="">Select Role</option>
+                    <option value="volunteer">Volunteer</option>
+                    <option value="manager">Event Manager</option>
+                </select>
+                <input type="text" id="loginUsername" placeholder="Username" required>
+                <input type="password" id="loginPassword" placeholder="Password" required>
+                <button type="submit">Login</button>
+                <button type="button" id="loginBack">Back</button>
+            </form>
+            <form id="signupForm" style="display:none;" aria-label="Signup Form">
+                <h3>Sign Up</h3>
+                <select id="signupRole" required>
+                    <option value="">Select Role</option>
+                    <option value="volunteer">Volunteer</option>
+                    <option value="manager">Event Manager</option>
+                </select>
+                <input type="text" id="signupUsername" placeholder="Username" required>
+                <input type="password" id="signupPassword" placeholder="Password" required>
+                <button type="submit">Sign Up</button>
+                <button type="button" id="signupBack">Back</button>
+            </form>
+        </section>
+        <section id="event-scheduler" style="display:none;">
+            <h2>Schedule an Event</h2>
+            <form id="eventForm" aria-label="Event Scheduler">
+                <input type="text" id="eventName" placeholder="Event Name" required aria-label="Event Name">
+                <input type="date" id="eventDate" required aria-label="Event Date">
+                <button type="submit" id="addEventBtn">Add Event</button>
+                <button type="button" id="updateEventBtn" style="display:none;">Update Event</button>
+                <button type="button" id="cancelEditBtn" style="display:none;">Cancel</button>
+            </form>
+            <div class="event-controls">
+                <input type="text" id="searchInput" placeholder="Search events..." aria-label="Search events">
+                <button id="sortBtn" type="button">Sort by Date</button>
+            </div>
+            <ul id="eventList" aria-live="polite"></ul>
+        </section>
+        <section id="notifications" style="display:none;">
+            <h2>Notifications</h2>
+            <div id="notificationArea" aria-live="assertive"></div>
+        </section>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>

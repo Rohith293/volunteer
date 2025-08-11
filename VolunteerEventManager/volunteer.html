@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Volunteer Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">Volunteer Dashboard</div>
+        <ul class="nav-links">
+            <li><a href="#" id="navProfile">Profile</a></li>
+            <li><a href="#" id="navLogout">Logout</a></li>
+        </ul>
+    </nav>
+    <main>
+        <section id="volunteerSummary" style="margin-bottom:1rem;"></section>
+        <section id="profileSection" style="display:none;">
+            <h2>My Profile</h2>
+            <form id="profileForm">
+                <label>Username: <input type="text" id="profileUsername" disabled></label>
+                <label>Name: <input type="text" id="profileName"></label>
+                <label>Email: <input type="email" id="profileEmail"></label>
+                <button type="submit">Save</button>
+                <button type="button" id="profileCancel">Cancel</button>
+            </form>
+        </section>
+        <section id="mainSection">
+            <h2>Welcome, <span id="volunteerName"></span>!</h2>
+            <p>Here you can view and sign up for upcoming events.</p>
+            <ul id="eventList"></ul>
+            <div style="margin:1.5rem 0 0.5rem 0;display:flex;align-items:center;gap:1rem;">
+                <h3 style="margin:0;">My Registered Events</h3>
+                <button id="downloadMyEventsBtn" type="button">Download CSV</button>
+            </div>
+            <ul id="myEventList"></ul>
+        </section>
+        <section id="notifications">
+            <h2>Notifications</h2>
+            <div id="notificationArea"></div>
+        </section>
+        <div id="messageModal" style="display:none;" class="modal">
+            <div class="modal-content">
+                <span id="closeModal" class="close">&times;</span>
+                <h3>Message Event Manager</h3>
+                <div id="modalEventName"></div>
+                <textarea id="messageText" rows="4" placeholder="Type your message..."></textarea>
+                <button id="sendMessageBtn">Send Message</button>
+            </div>
+        </div>
+    </main>
+    <script src="volunteer.js"></script>
+</body>
+</html>

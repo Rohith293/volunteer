@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Manager Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">Event Manager Dashboard</div>
+        <ul class="nav-links">
+            <li><a href="#" id="navLogout">Logout</a></li>
+        </ul>
+    </nav>
+    <main>
+        <section id="event-scheduler">
+            <h2>Schedule an Event</h2>
+            <div id="dashboardSummary" style="margin-bottom:1rem;"></div>
+            <form id="eventForm" aria-label="Event Scheduler">
+                <input type="text" id="eventName" placeholder="Event Name" required aria-label="Event Name">
+                <input type="date" id="eventDate" required aria-label="Event Date">
+                <button type="submit" id="addEventBtn">Add Event</button>
+                <button type="button" id="updateEventBtn" style="display:none;">Update Event</button>
+                <button type="button" id="cancelEditBtn" style="display:none;">Cancel</button>
+            </form>
+            <div class="event-controls" style="flex-wrap:wrap;gap:0.5rem 1rem;">
+                <input type="text" id="searchInput" placeholder="Search events..." aria-label="Search events">
+                <input type="text" id="volunteerSearchInput" placeholder="Search volunteers..." aria-label="Search volunteers">
+                <input type="date" id="filterStartDate" aria-label="Start date">
+                <input type="date" id="filterEndDate" aria-label="End date">
+                <button id="sortBtn" type="button">Sort by Date</button>
+                <button id="exportBtn" type="button">Export CSV</button>
+                <button id="bulkDeleteBtn" type="button">Bulk Delete</button>
+            </div>
+            <ul id="eventList" aria-live="polite"></ul>
+            <div id="messageModal" style="display:none;" class="modal">
+                <div class="modal-content">
+                    <span id="closeModal" class="close">&times;</span>
+                    <h3>Messages for <span id="modalEventName"></span></h3>
+                    <div id="messagesArea"></div>
+                    <textarea id="replyText" rows="3" placeholder="Type your reply..."></textarea>
+                    <button id="sendReplyBtn">Send Reply</button>
+                </div>
+            </div>
+        </section>
+        <section id="notifications">
+            <h2>Notifications</h2>
+            <div id="notificationArea"></div>
+        </section>
+    </main>
+    <script src="manager.js"></script>
+</body>
+</html>
